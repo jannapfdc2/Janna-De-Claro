@@ -4,7 +4,7 @@ import ProjectPreview from './ProjectPreview';
 import ProjectWalkthrough from './ProjectWalkthrough';
 import { useEffect, useRef, useState } from 'react';
 import type { ReactNode, KeyboardEvent, FormEvent } from 'react';
-import { ChevronDown, ClipboardList, Copy, FileText, Github, GraduationCap, Mail, MapPin, Maximize2, Menu, Phone, Plus, Workflow, Calculator, BriefcaseBusiness, Check, MousePointerClick, X } from 'lucide-react';
+import { ChevronDown, ClipboardList, Copy, FileText, Github, GraduationCap, Mail, MapPin, Maximize2, Menu, Phone, Plus, BriefcaseBusiness, Check, X } from 'lucide-react';
 import { experiences, inquiryTopics, monitoring, projectWalkthroughs, research, sampleProjects, services, skillGroups } from './portfolioData';
 
 const navLinks = [
@@ -55,7 +55,6 @@ const timelineEntries = [...experiences].reverse();
 const timelineIds = ['process-experience', 'bookkeeping-experience', 'coordination-experience'];
 const timelineYears = ['Sep–Dec 2023', 'Oct 2024–Apr 2025', 'May 2025–Present'];
 const timelineTitles = ['Process Analyst Intern', 'Bookkeeper', 'Project Coordinator'];
-const timelineIcons = [Workflow, Calculator, BriefcaseBusiness];
 
 function ExperienceTimeline() {
   const itemRefs = useRef<Array<HTMLElement | null>>([]);
