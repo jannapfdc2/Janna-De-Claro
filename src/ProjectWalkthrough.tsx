@@ -6,11 +6,7 @@ type ProjectWalkthroughProps = { walkthrough: (typeof projectWalkthroughs)[numbe
 
 export default function ProjectWalkthrough({ walkthrough }: ProjectWalkthroughProps) {
   const [active, setActive] = useState(0);
-  const [expanded, setExpanded] = useState(() => {
-    if (typeof window === 'undefined') return false;
-    const hash = window.location.hash.slice(1);
-    return hash === walkthrough.id || hash.startsWith(`${walkthrough.id}-scene-`);
-  });
+  const [expanded, setExpanded] = useState(true);
   const toggleRef = useRef<HTMLButtonElement>(null);
   const rootRef = useRef<HTMLElement>(null);
   const navigationRef = useRef<HTMLElement>(null);
