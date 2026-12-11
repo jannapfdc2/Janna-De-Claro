@@ -5,13 +5,12 @@ import ProjectWalkthrough from './ProjectWalkthrough';
 import { useEffect, useRef, useState } from 'react';
 import type { ReactNode, KeyboardEvent, FormEvent } from 'react';
 import { ChevronDown, ClipboardList, Copy, FileText, Github, GraduationCap, Mail, MapPin, Maximize2, Menu, Phone, Plus, Workflow, Calculator, BriefcaseBusiness, Check, MousePointerClick, X } from 'lucide-react';
-import { clientSteps, experiences, inquiryTopics, monitoring, projectWalkthroughs, research, sampleProjects, services, skillGroups } from './portfolioData';
+import { experiences, inquiryTopics, monitoring, projectWalkthroughs, research, sampleProjects, services, skillGroups } from './portfolioData';
 
 const navLinks = [
   { label: 'Services', href: '#services' },
   { label: 'Work', href: '#projects' },
   { label: 'Experience', href: '#experience' },
-  { label: 'My approach', href: '#approach' },
   { label: 'About', href: '#about' },
 ];
 
@@ -59,149 +58,82 @@ const timelineTitles = ['Process Analyst Intern', 'Bookkeeper', 'Project Coordin
 const timelineIcons = [Workflow, Calculator, BriefcaseBusiness];
 
 function ExperienceTimeline() {
-  const milestoneButtons = useRef<Array<HTMLButtonElement | null>>([]);
-  const [selected, setSelected] = useState(() => {
-    const hash = typeof window === 'undefined' ? '' : window.location.hash.slice(1);
-    const found = timelineIds.indexOf(hash);
-    return found >= 0 ? found : timelineEntries.length - 1;
-  });
+  const itemRefs = useRef<Array<HTMLElement | null>>([]);
+  const [active, setActive] = useState(2);
 
   useEffect(() => {
-    const onHashChange = () => {
-      const found = timelineIds.indexOf(window.location.hash.slice(1));
-      if (found >= 0) setSelected(found);
-    };
-    window.addEventListener('hashchange', onHashChange);
-    return () => window.removeEventListener('hashchange', onHashChange);
+    const items = itemRefs.current.filter((item): item is HTMLElement => Boolean(item));
+    if (!items.length || !('IntersectionObserver' in window)) return;
+    const observer = new IntersectionObserver(entries => {
+      const visible = entries
+        .filter(entry => entry.isIntersecting)
+        .sort((a, b) => Math.abs(a.boundingClientRect.top - window.innerHeight * .42) - Math.abs(b.boundingClientRect.top - window.innerHeight * .42))[0];
+      if (visible) setActive(items.indexOf(visible.target as HTMLElement));
+    }, { rootMargin: '-18% 0px -48% 0px', threshold: 0 });
+    items.forEach(item => observer.observe(item));
+    return () => observer.disconnect();
   }, []);
 
-  function navigate(event: KeyboardEvent<HTMLButtonElement>, index: number) {
-    let next = index;
-    if (event.key === 'ArrowRight') next = (index + 1) % timelineEntries.length;
-    else if (event.key === 'ArrowLeft') next = (index - 1 + timelineEntries.length) % timelineEntries.length;
-    else if (event.key === 'Home') next = 0;
-    else if (event.key === 'End') next = timelineEntries.length - 1;
-    else return;
-    event.preventDefault();
-    setSelected(next);
-    milestoneButtons.current[next]?.focus();
-  }
-
-  const experience = timelineEntries[selected];
-
   return (
-    <div className="experience-timeline-section">
-      <p className="experience-timeline-hint">
-        <MousePointerClick size={17} aria-hidden="true" />
-        Select a milestone to view the details
-      </p>
-      <div className="experience-timeline" role="tablist" aria-label="Career milestones">
-        {timelineEntries.map((item, index) => {
-          const Icon = timelineIcons[index];
-          const current = selected === index;
-          return (
-            <button
-              key={item.position}
-              id={timelineIds[index]}
-              ref={element => { milestoneButtons.current[index] = element; }}
-              type="button"
-              role="tab"
-              aria-selected={current}
-              aria-controls="experience-detail-panel"
-              tabIndex={current ? 0 : -1}
-              className={'experience-milestone' + (current ? ' is-active' : '')}
-              onClick={() => setSelected(index)}
-              onKeyDown={event => navigate(event, index)}
-            >
-              <span className="experience-hex-outline" aria-hidden="true">
-                <span className="experience-hex-inner">
-                  <Icon size={28} strokeWidth={1.8} />
-                </span>
-              </span>
-              <span className="experience-milestone-stem" aria-hidden="true" />
-              <span className="experience-year-ribbon">{timelineYears[index]}</span>
-              <span className="experience-milestone-role">{timelineTitles[index]}</span>
-              <span className="experience-milestone-org">{item.organization}</span>
-              <span className="experience-milestone-action">
-                {current ? 'Viewing details' : 'View details'}
-                {current ? <Check size={15} aria-hidden="true" /> : <Plus size={15} aria-hidden="true" />}
-              </span>
-            </button>
-          );
-        })}
+    <div className="experience-scroll-list">
+      <div className="experience-scroll-rail" aria-hidden="true">
+        {timelineEntries.map((item, index) => (
+          <a key={item.position} href={`#${timelineIds[index]}`} className={active === index ? 'is-active' : ''}>
+            <span>{String(index + 1).padStart(2, '0')}</span>
+            <span>{timelineTitles[index]}</span>
+            <small>{timelineYears[index]}</small>
+          </a>
+        ))}
       </div>
-      <div
-        className="experience-detail-panel"
-        id="experience-detail-panel"
-        role="tabpanel"
-        aria-labelledby={timelineIds[selected]}
-        tabIndex={0}
-      >
-        <div className="experience-detail-heading">
-          <div>
-            <p className="experience-type">{experience.type}</p>
-            <h3>{experience.position}</h3>
-            <p className="experience-detail-org">{experience.organization}</p>
-          </div>
-          <span className="experience-detail-period">{experience.period}</span>
-        </div>
-        <div className="experience-body">
-          <div className="experience-role-overview">
-            <h4><BriefcaseBusiness size={18} aria-hidden="true" /> My Role</h4>
-            <p>{experience.roleSummary}</p>
-          </div>
-
-          <div className="experience-highlights">
-            <section aria-labelledby="experience-responsibilities-label">
-              <h4 id="experience-responsibilities-label">
-                <ClipboardList size={18} aria-hidden="true" /> Key Responsibilities
-              </h4>
-              <ul className="experience-short-list">
-                {experience.keyResponsibilities.map((item, index) => (
-                  <li key={item}>
-                    <span className="experience-short-number">{String(index + 1).padStart(2, '0')}</span>
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-            </section>
-            <section aria-labelledby="experience-contributions-label">
-              <h4 id="experience-contributions-label">
-                <Check size={18} aria-hidden="true" /> Contributions & Output
-              </h4>
-              <ul className="experience-output-list">
-                {experience.outputs.map(item => (
-                  <li key={item}><Check size={16} aria-hidden="true" /><span>{item}</span></li>
-                ))}
-              </ul>
-            </section>
-          </div>
-
-          {selected === 2 && (
-            <details className="experience-monitoring-details">
-              <summary>
-                <span>Explore what I monitor</span>
-                <ChevronDown size={18} aria-hidden="true" />
-              </summary>
-              <div className="monitoring-block">
-                <h3>What I monitor</h3>
-                <p>Using company-provided tracking templates.</p>
-                <Tabs id="monitoring" label="Monitoring responsibilities" items={monitoring}>
-                  {item => <div className="monitoring-content">
-                    <p>{item.text}</p>
-                    <p><strong>Records involved:</strong> {item.record}</p>
-                  </div>}
-                </Tabs>
+      <div className="experience-scroll-content">
+        {timelineEntries.map((experience, index) => (
+          <article key={experience.position} id={timelineIds[index]} ref={node => { itemRefs.current[index] = node; }}
+            className={`experience-scroll-item${active === index ? ' is-active' : ''}`}
+            aria-labelledby={`experience-title-${index}`}>
+            <div className="experience-detail-heading">
+              <div>
+                <p className="experience-type">{experience.type}</p>
+                <h3 id={`experience-title-${index}`}>{experience.position}</h3>
+                <p className="experience-detail-org">{experience.organization}</p>
               </div>
-            </details>
-          )}
-
-          {selected === 0 && (
-            <a href="#cashier-workflow" className="text-link experience-case-link">
-              View my internship contribution
-            </a>
-          )}
-        </div>
+              <span className="experience-detail-period">{experience.period}</span>
+            </div>
+            <div className="experience-body">
+              <div className="experience-role-overview">
+                <h4><BriefcaseBusiness size={18} aria-hidden="true" /> My Role</h4>
+                <p>{experience.roleSummary}</p>
+              </div>
+              <div className="experience-highlights">
+                <section>
+                  <h4><ClipboardList size={18} aria-hidden="true" /> Key Responsibilities</h4>
+                  <ul className="experience-short-list">
+                    {experience.keyResponsibilities.map((item, itemIndex) => (
+                      <li key={item}><span className="experience-short-number">{String(itemIndex + 1).padStart(2, '0')}</span><span>{item}</span></li>
+                    ))}
+                  </ul>
+                </section>
+                <section>
+                  <h4><Check size={18} aria-hidden="true" /> Contributions & Output</h4>
+                  <ul className="experience-output-list">
+                    {experience.outputs.map(item => <li key={item}><Check size={16} aria-hidden="true" /><span>{item}</span></li>)}
+                  </ul>
+                </section>
+              </div>
+              {index === 2 && (
+                <details className="experience-monitoring-details">
+                  <summary><span>More about project monitoring</span><ChevronDown size={18} aria-hidden="true" /></summary>
+                  <div className="monitoring-block">
+                    <p>Using company-provided tracking templates.</p>
+                    <Tabs id="monitoring" label="Monitoring responsibilities" items={monitoring}>
+                      {item => <div className="monitoring-content"><p>{item.text}</p><p><strong>Records involved:</strong> {item.record}</p></div>}
+                    </Tabs>
+                  </div>
+                </details>
+              )}
+              {index === 0 && <a href="#cashier-workflow" className="text-link experience-case-link">See the process documentation case study</a>}
+            </div>
+          </article>
+        ))}
       </div>
     </div>
   );
@@ -302,8 +234,6 @@ export default function App() {
       '.awf-story',
       '.internship-gallery',
       '.experience-list > .experience-detail',
-      '.approach-section > .container > .tabs',
-      '.approach-section > .container > .text-link',
       '.about-copy > p',
       '.about-copy > .text-link',
       '.skills-grid > .skill-group',
@@ -390,7 +320,7 @@ export default function App() {
           <aside className="portfolio-directory" aria-label="Explore the portfolio"><p>A little structure.<br />A clearer way forward.</p><div className="directory-links">
             <a href="#cashier-workflow"><FileText size={19} aria-hidden="true" /><span>See my internship work<span>Process documentation</span></span></a>
             <a href="#projects"><Maximize2 size={19} aria-hidden="true" /><span>Explore my digital projects<span>Systems & personal projects</span></span></a>
-            <a href="#approach"><ClipboardList size={19} aria-hidden="true" /><span>Picture working together<span>My approach to your project</span></span></a>
+            <a href="#cashier-workflow"><ClipboardList size={19} aria-hidden="true" /><span>See my engineering workflow<span>Observe · Analyze · Improve · Document</span></span></a>
           </div><span className="directory-footer">Thoughtful systems. Practical support.</span></aside>
         </div>
         <div className="container hero-bottom"><span>Project coordination</span><span>Process documentation</span><span>Bookkeeping support</span></div>
@@ -400,6 +330,8 @@ export default function App() {
         <SectionTitle label="How I can help" title="What needs a little more structure?">Choose the kind of support you’re looking for.</SectionTitle>
         <Tabs id="services" label="Types of support" items={services}>{service => <div className="service-content"><div><h3>{service.title}</h3><p>{service.description}</p><a href={service.link} className="text-link">{service.linkLabel}</a></div><div className="service-scope"><p className="sheet-label">Where I can support you</p><ul>{service.tasks.map(task => <li key={task}>{task}</li>)}</ul><p className="evidence-note">{service.evidence}</p></div></div>}</Tabs>
       </div></section>
+
+      <InternshipContribution />
 
       <section id="projects" className="section projects-section"><div className="container">
         <SectionTitle label="Systems & personal projects" title="From daily work to digital ideas.">A proposed company portal and a personal solar project, viewed through an Industrial Engineering lens. Select a website preview to explore it, or read the thinking behind each project.</SectionTitle>
@@ -421,8 +353,6 @@ export default function App() {
         <div className="exploration-note"><span>What connects the work</span><p>I use my Industrial Engineering background to think through processes, organize information, and explore digital tools that make the next step clearer.</p></div>
       </div></section>
 
-      <InternshipContribution />
-
       <section id="experience" className="section experience-section">
         <div className="container">
           <SectionTitle label="My experience" title="Bringing structure to everyday work.">
@@ -431,12 +361,6 @@ export default function App() {
           <ExperienceTimeline />
         </div>
       </section>
-
-      <section id="approach" className="section approach-section"><div className="container">
-        <SectionTitle label="How I work with clients" title="From your challenge to a clear next step.">My proposed approach for new engagements, adapted to your team and agreed scope.</SectionTitle>
-        <Tabs id="approach" label="Working together stages" items={clientSteps} numbered>{step => <div className="approach-content"><h3>{step.title}</h3><div className="approach-columns"><div><h4>What I do</h4><p>{step.action}</p></div><div><h4>What I need from you</h4><p>{step.need}</p></div><div><h4>What you receive</h4><p>{step.receive}</p></div></div></div>}</Tabs>
-        <a href="#contact" className="text-link">Tell me about your project</a>
-      </div></section>
 
       <section id="about" className="section about-section"><div className="container about-layout">
         <SectionTitle label="About me" title="A structured mind. A curious outlook." />
