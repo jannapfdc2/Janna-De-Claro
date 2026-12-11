@@ -352,8 +352,8 @@ export const clientSteps = [
 
 export const research = [
   {
-    title: 'Innovative Retractable Trolley & Warehouse Optimization — Allied Metals',
-    detail: 'Academic proposal · May 2024. An Industrial Engineering project combining product conceptualization, data analysis, technical documentation, and project planning. The work explored a retractable trolley concept and warehouse-layout improvements. Proposed changes and projected results are presented as academic recommendations, not verified implementation outcomes.',
+    title: 'Design and Development of an Innovative Retractable Trolley for Efficient Material Handling — Allied Metals',
+    detail: 'Academic design project · May 2024 · Team project. The study examined product damage, material handling, storage, and workplace conditions at Allied Metals. The team used process observation and root-cause analysis to develop and compare four integrated design concepts: AeroSafe, DriveGuard, AirFlush, and FlowShield. AirFlush was identified as the preferred alternative through the project evaluation. The report set a target of reducing opportunity cost by 77.39% and product damage by 89 units; these are project targets, not verified post-implementation results.',
   },
 ];
 
