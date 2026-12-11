@@ -351,9 +351,10 @@ export const clientSteps = [
 ];
 
 export const research = [
-  { title: 'Product feasibility', detail: 'Academic projects exploring product ideas and their feasibility, connecting a proposed concept with practical considerations.' },
-  { title: 'Project design', detail: 'Academic work identifying a problem in a company and developing a proposed solution.' },
-  { title: 'Operations research', detail: 'Coursework and research projects using analytical thinking to explore efficiency and support decision-making.' },
+  {
+    title: 'Innovative Retractable Trolley & Warehouse Optimization — Allied Metals',
+    detail: 'Academic proposal · May 2024. An Industrial Engineering project combining product conceptualization, data analysis, technical documentation, and project planning. The work explored a retractable trolley concept and warehouse-layout improvements. Proposed changes and projected results are presented as academic recommendations, not verified implementation outcomes.',
+  },
 ];
 
 export const inquiryTopics = ['Project & administrative support', 'Process documentation', 'Bookkeeping support', 'Digital workflow collaboration', 'Volunteer opportunity', 'General inquiry'];
