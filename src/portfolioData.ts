@@ -1,4 +1,4 @@
-import { ClipboardList, BriefcaseBusiness, Workflow, Monitor, LayoutDashboard, Sun } from 'lucide-react';
+import { ClipboardList, BriefcaseBusiness, Workflow, Monitor, LayoutDashboard } from 'lucide-react';
 
 export const experiences = [
   {
@@ -168,84 +168,6 @@ export const suwecoWalkthrough = [
   },
 ];
 
-const solarWalkthrough = [
-  {
-    label: 'Personal exploration',
-    eyebrow: 'The starting point',
-    title: 'Learn by turning an idea into something usable.',
-    description: 'An opportunity to explore Claude AI became a personal project: build a website that explains solar energy and guides visitors through a solar assessment.',
-    noteLabel: 'My contribution',
-    note: 'I developed the website and guided experience with Claude AI assistance, exploring how an idea can become a working prototype.',
-    hubLabel: 'My exploration',
-    hub: 'Building with Claude AI',
-    connection: 'helped me develop',
-    nodesLabel: 'Parts of the personal project',
-    nodes: [
-      { title: 'Explain', detail: 'Solar concepts' },
-      { title: 'Explore', detail: 'Interactive website' },
-      { title: 'Guide', detail: 'Assessment steps' },
-    ],
-    caption: 'One personal project brings learning, interaction, and a guided workflow together.',
-  },
-  {
-    label: 'Solar walkthrough',
-    eyebrow: 'The interactive experience',
-    title: 'Help visitors explore how solar works.',
-    description: 'The interactive 3D walkthrough introduces solar concepts through a house and its system components, giving visitors a visual way to explore the topic.',
-    noteLabel: 'My design focus',
-    note: 'Connect the explanation to something visitors can explore, so the components have a clear place in the bigger picture.',
-    hubLabel: 'Visitor experience',
-    hub: 'Interactive 3D solar guide',
-    connection: 'explains',
-    nodesLabel: 'Solar concepts in the walkthrough',
-    nodes: [
-      { title: 'Generation', detail: 'Solar panels' },
-      { title: 'Conversion', detail: 'Inverter' },
-      { title: 'Storage', detail: 'Battery' },
-    ],
-    caption: 'The guide helps visitors connect solar components with their roles in the system.',
-  },
-  {
-    label: 'Guided assessment',
-    eyebrow: 'The system experience',
-    title: 'Break the assessment into manageable steps.',
-    description: 'I developed a guided assessment and proposal experience covering property information, energy needs, site details, system options, estimates, and review.',
-    noteLabel: 'My workflow focus',
-    note: 'Organize the relevant inputs and choices into a sequence that visitors can work through.',
-    hubLabel: 'Guided workflow',
-    hub: 'Solar assessment & proposal',
-    connection: 'organizes',
-    nodesLabel: 'Information covered by the assessment',
-    nodes: [
-      { title: 'Property', detail: 'Client & property details' },
-      { title: 'Energy use', detail: 'Energy profile' },
-      { title: 'Site details', detail: 'Technical inspection inputs' },
-      { title: 'System options', detail: 'Configuration' },
-      { title: 'Estimates', detail: 'Proposal inputs' },
-      { title: 'Review', detail: 'Proposal summary' },
-    ],
-    caption: 'The assessment gathers information for a proposal; final design needs qualified review.',
-  },
-  {
-    label: 'IE approach',
-    eyebrow: 'The thinking behind it',
-    title: 'Make a complex service easier to navigate.',
-    description: 'I applied systems thinking and information organization: break the experience into steps, collect relevant inputs, and help visitors understand their options.',
-    noteLabel: 'Project scope',
-    note: 'This is an AI-assisted personal project focused on the digital experience and workflow.',
-    hubLabel: 'My IE perspective',
-    hub: 'Structure the user journey',
-    connection: 'aims to support',
-    nodesLabel: 'Design goals for the experience',
-    nodes: [
-      { title: 'Clear inputs', detail: 'What information is needed' },
-      { title: 'Clear steps', detail: 'What comes next' },
-      { title: 'Clear choices', detail: 'What options to explore' },
-    ],
-    caption: 'These are design goals for the experience, not measured user outcomes.',
-  },
-];
-
 export const projectWalkthroughs = [
   {
     id: 'suweco-walkthrough',
@@ -257,17 +179,6 @@ export const projectWalkthroughs = [
     icon: LayoutDashboard,
     steps: suwecoWalkthrough,
     scopeNote: 'Conceptual overview of my proposal. Intended benefits are not measured outcomes.',
-  },
-  {
-    id: 'solar-walkthrough',
-    projectTitle: 'Solar Solutions',
-    label: 'Inside Solar Solutions',
-    title: 'From a learning opportunity to an interactive experience.',
-    introduction: 'Explore how I brought a solar guide and assessment workflow together with Claude AI assistance.',
-    status: 'Personal project',
-    icon: Sun,
-    steps: solarWalkthrough,
-    scopeNote: 'Personal project developed with Claude AI assistance. Final solar design requires a site assessment and qualified engineering review.',
   },
 ];
 
@@ -284,19 +195,6 @@ export const sampleProjects = [
     demoNote: 'The company website is public; monitoring tools require sign-in.',
     walkthroughId: 'suweco-walkthrough',
     walkthroughLabel: 'Explore the system proposal',
-  },
-  {
-    id: 'solar-solutions',
-    title: 'Solar Solutions',
-    category: 'Interactive website & assessment',
-    status: 'Personal project',
-    icon: Sun,
-    description: 'A personal project exploring how Claude AI can help turn an idea into an interactive website and a guided solar assessment system.',
-    tags: ['Systems Thinking', 'Interactive Experience', 'Claude AI'],
-    url: 'https://solar-solutions-ph.vercel.app/',
-    demoNote: 'Explore the 3D walkthrough, then start the solar assessment.',
-    walkthroughId: 'solar-walkthrough',
-    walkthroughLabel: 'Explore the project walkthrough',
   },
 ];
 
@@ -331,7 +229,7 @@ export const services = [
     title: 'Explore a useful way forward.',
     description: 'I explore AI tools, automation ideas, and website-based workflows that could help teams organize their work.',
     tasks: ['Workflow ideas and early prototypes', 'Guided website experiences', 'Practical exploration of AI tools and workspaces'],
-    evidence: 'My proposed company portal and personal solar project show this exploration in practice. Any new prototype starts with an agreed scope.',
+    evidence: 'My proposed company portal shows this exploration in practice. Any new prototype starts with an agreed scope.',
     link: '#projects', linkLabel: 'Explore my digital projects',
   },
 ];
